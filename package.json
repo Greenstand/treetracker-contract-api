@@ -3,7 +3,7 @@
   "version": "1.0.4",
   "private": true,
   "engines": {
-    "node": ">=16",
+    "node": ">=22",
     "npm": ">=6.0.0"
   },
   "main": "server/server.js",
@@ -25,7 +25,8 @@
     "db-migrate-ci": "cd database; db-migrate up",
     "db-migrate-dev": "cd database; db-migrate --env dev up; db-migrate --env integration up",
     "prepare": "husky install",
-    "seed-dev": "NODE_ENV=development knex seed:run"
+    "seed-dev": "NODE_ENV=development knex seed:run",
+    "test-admin": "node --test server/admin/*.test.cjs"
   },
   "keywords": [
     "ecology"
@@ -50,7 +51,8 @@
     "loglevel": "^1.6.8",
     "multer": "^1.4.4",
     "pg": "^8.7.1",
-    "uuid": "^8.2.0"
+    "uuid": "^8.2.0",
+    "jose": "6.2.3"
   },
   "devDependencies": {
     "@commitlint/cli": "^11.0.0",

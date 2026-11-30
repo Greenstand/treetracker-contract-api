@@ -162,3 +162,7 @@ This command would run a API server locally, and seed some basic data into DB (t
 
 
 
+
+## Contract administration
+
+Project-grower contracts, shared agreements, manual worker review and authenticated write workflows are described in [the service boundary guide](docs/admin-service-boundary.md). This path requires Node 22+, explicit Keycloak accepted clients and subscription verification settings. Start with [.env.admin.example](.env.admin.example). The admin API forwards the original user token; contract writes and audit transactions live in this service.
