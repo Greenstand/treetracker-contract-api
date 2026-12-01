@@ -47,6 +47,13 @@ app.use(
 app.use(express.urlencoded({ extended: false })); // parse application/x-www-form-urlencoded
 app.use(express.json()); // parse application/json
 
+// Contract administration owns its writes and independently verifies caller identity.
+const { createAdminRouter, legacyWrites } = require('./admin/router');
+const contractPool = require('./admin/database').createPool();
+
+app.use('/admin', createAdminRouter({ pool: contractPool }));
+app.use(legacyWrites({ pool: contractPool }));
+
 // routers
 app.use('/', router);
 
