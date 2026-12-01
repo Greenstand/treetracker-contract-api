@@ -137,12 +137,15 @@ async function saveContract(s, req, id, body) {
       if (
         !(
           await c.query(
-            'SELECT id FROM treetracker.grower_account WHERE id=$1 AND organization_id=$2',
+            "SELECT g.id FROM treetracker.grower_account g WHERE g.id=$1 AND (g.organization_id=$2 OR EXISTS(SELECT 1 FROM treetracker.grower_account_org member WHERE member.grower_account_id=g.id AND member.organization_id=$2 AND member.status='active'))",
             [grower, org],
           )
         ).rowCount
       )
-        throw new DomainError(400, 'Grower must belong to this organization');
+        throw new DomainError(
+          400,
+          'Grower needs an active association with this organization',
+        );
       [row] = (
         await c.query(
           `INSERT INTO contracts.contract(agreement_id,worker_id,grower_account_id,project_id,capture_quota,notes) VALUES($1,$2,$2,$3,$4,$5) RETURNING *`,
